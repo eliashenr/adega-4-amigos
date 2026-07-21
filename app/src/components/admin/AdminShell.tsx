@@ -14,6 +14,8 @@ import {
   X,
   ChevronRight,
   Store,
+  QrCode,
+  ChefHat,
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
@@ -36,6 +38,8 @@ const NAV_ITEMS = [
   { href: '/admin/categorias', label: 'Categorias', icon: FolderOpen },
   { href: '/admin/promocoes', label: 'Promocoes', icon: Percent },
   { href: '/admin/pedidos', label: 'Pedidos', icon: ShoppingBag },
+  { href: '/admin/mesas', label: 'Mesas', icon: QrCode },
+  { href: '/admin/comandas', label: 'Comandas', icon: ChefHat },
 ];
 
 export function AdminShell({ children }: { children: React.ReactNode }) {

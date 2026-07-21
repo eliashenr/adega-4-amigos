@@ -53,6 +53,7 @@ model Product {
   category      Category    @relation(fields: [categoryId], references: [id])
   promotions    Promotion[]
   orderItems    OrderItem[]
+  comandaItems  ComandaItem[]
 
   @@index([categoryId])
   @@index([slug])
@@ -152,4 +153,66 @@ model OrderItem {
 
   @@index([orderId])
   @@map("order_items")
+}
+
+// ========== COMANDA DIGITAL (QR CODE) ==========
+
+model Mesa {
+  id        Int      @id @default(autoincrement())
+  numero    Int      @unique
+  token     String   @unique @default(uuid()) @db.VarChar(36)
+  nome      String?
+  active    Boolean  @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  sessoes   ComandaSessao[]
+
+  @@map("mesas")
+}
+
+enum ComandaStatus {
+  OPEN
+  CLOSED
+  PAID
+}
+
+enum ComandaItemStatus {
+  PENDING
+  PREPARING
+  READY
+  DELIVERED
+}
+
+model ComandaSessao {
+  id           Int           @id @default(autoincrement())
+  mesaId       Int
+  customerName String
+  status       ComandaStatus @default(OPEN)
+  total        Decimal       @db.Decimal(12, 2) @default(0)
+  openedAt     DateTime      @default(now())
+  closedAt     DateTime?
+  updatedAt    DateTime      @updatedAt
+  mesa         Mesa          @relation(fields: [mesaId], references: [id])
+  items        ComandaItem[]
+
+  @@index([mesaId])
+  @@index([status])
+  @@map("comanda_sessoes")
+}
+
+model ComandaItem {
+  id        Int                @id @default(autoincrement())
+  sessaoId  Int
+  productId Int
+  quantity  Int
+  unitPrice Decimal            @db.Decimal(12, 2)
+  notes     String?
+  status    ComandaItemStatus  @default(PENDING)
+  createdAt DateTime           @default(now())
+  updatedAt DateTime           @updatedAt
+  sessao    ComandaSessao      @relation(fields: [sessaoId], references: [id], onDelete: Cascade)
+  product   Product            @relation(fields: [productId], references: [id])
+
+  @@index([sessaoId])
+  @@map("comanda_items")
 }
