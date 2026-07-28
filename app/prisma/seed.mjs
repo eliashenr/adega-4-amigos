@@ -45,19 +45,19 @@ async function main() {
     tabacos, essencias, sedas,
     combos, chocolates
   ] = (await Promise.all([
-    query(catInsert, ['Cervejas', 'cervejas', 'Long necks, premium, artesanais e importadas', '/banners/categorias/cervejas.png', '🍺', 1, now_ts]),
-    query(catInsert, ['Vinhos', 'vinhos', 'Cabernet, Merlot, Sauvignon e Malbec', '/banners/categorias/vinhos.png', '🍷', 2, now_ts]),
-    query(catInsert, ['Whisky', 'whisky', '12, 15, 18 anos, single malt e blends', '/banners/categorias/whisky.png', '🥃', 3, now_ts]),
-    query(catInsert, ['Gin', 'gin', 'Tanqueray, Gordons, Beefeater e Bombay', '/banners/categorias/gin.png', '🍸', 4, now_ts]),
-    query(catInsert, ['Destilados', 'destilados', 'Vodka, Tequila, Rum, Cachaca e Sake', '/banners/categorias/destilados.png', '🍹', 5, now_ts]),
-    query(catInsert, ['Refrigerantes', 'refrigerantes', 'Coca-Cola, Guarana, sucos e aguas', '/banners/categorias/refrigerantes.png', '🥤', 6, now_ts]),
-    query(catInsert, ['Energeticos', 'energeticos', 'Energia, foco e long-drinks', '/banners/categorias/energeticos.png', '⚡', 7, now_ts]),
-    query(catInsert, ['Gelos', 'gelos', 'Sacos de 5kg, cubinhos e gelo de sabores', '/banners/categorias/gelos.png', '🧊', 8, now_ts]),
-    query(catInsert, ['Tabacos & Cigarros', 'tabacos-cigarros', 'Amsterdam, Acrema, Dunhill, Rothmans e Marlboro', '/banners/categorias/tabacos.png', '🚬', 9, now_ts]),
-    query(catInsert, ['Essencias', 'essencias', 'Carvao, papel aluminio e essencias de narguile', '/banners/categorias/essencias.png', '💨', 10, now_ts]),
-    query(catInsert, ['Sedas', 'sedas', 'Zomo, Smoking, PayPay, Papelito e Elements', '/banners/categorias/sedas.png', '📜', 11, now_ts]),
-    query(catInsert, ['Combos', 'combos', 'Gin, Whisky, Vodka — monte o seu kit', '/banners/categorias/combos.png', '🎁', 12, now_ts]),
-    query(catInsert, ['Chocolates', 'chocolates', 'Ao leite, amargo, branco e variedades', '/banners/categorias/chocolates.png', '🍫', 13, now_ts]),
+    query(catInsert, ['Cervejas', 'cervejas', 'Long necks, premium, artesanais e importadas', '/banners/categorias/cervejas.webp', '🍺', 1, now_ts]),
+    query(catInsert, ['Vinhos', 'vinhos', 'Cabernet, Merlot, Sauvignon e Malbec', '/banners/categorias/vinhos.webp', '🍷', 2, now_ts]),
+    query(catInsert, ['Whisky', 'whisky', '12, 15, 18 anos, single malt e blends', '/banners/categorias/whisky.webp', '🥃', 3, now_ts]),
+    query(catInsert, ['Gin', 'gin', 'Tanqueray, Gordons, Beefeater e Bombay', '/banners/categorias/gin.webp', '🍸', 4, now_ts]),
+    query(catInsert, ['Destilados', 'destilados', 'Vodka, Tequila, Rum, Cachaca e Sake', '/banners/categorias/destilados.webp', '🍹', 5, now_ts]),
+    query(catInsert, ['Refrigerantes', 'refrigerantes', 'Coca-Cola, Guarana, sucos e aguas', '/banners/categorias/refrigerantes.webp', '🥤', 6, now_ts]),
+    query(catInsert, ['Energeticos', 'energeticos', 'Energia, foco e long-drinks', '/banners/categorias/energeticos.webp', '⚡', 7, now_ts]),
+    query(catInsert, ['Gelos', 'gelos', 'Sacos de 5kg, cubinhos e gelo de sabores', '/banners/categorias/gelos.webp', '🧊', 8, now_ts]),
+    query(catInsert, ['Tabacos & Cigarros', 'tabacos-cigarros', 'Amsterdam, Acrema, Dunhill, Rothmans e Marlboro', '/banners/categorias/tabacos.webp', '🚬', 9, now_ts]),
+    query(catInsert, ['Essencias', 'essencias', 'Carvao, papel aluminio e essencias de narguile', '/banners/categorias/essencias.webp', '💨', 10, now_ts]),
+    query(catInsert, ['Sedas', 'sedas', 'Zomo, Smoking, PayPay, Papelito e Elements', '/banners/categorias/sedas.webp', '📜', 11, now_ts]),
+    query(catInsert, ['Combos', 'combos', 'Gin, Whisky, Vodka — monte o seu kit', '/banners/categorias/combos.webp', '🎁', 12, now_ts]),
+    query(catInsert, ['Chocolates', 'chocolates', 'Ao leite, amargo, branco e variedades', '/banners/categorias/chocolates.webp', '🍫', 13, now_ts]),
   ])).map(r => r[0].id);
 
   // ══════════════════════════════════════

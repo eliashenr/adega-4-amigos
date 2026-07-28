@@ -264,7 +264,7 @@ function CategoriasContent() {
               <div>
                 <label className="mb-1.5 block text-xs font-medium text-[var(--color-text-muted)]">URL da imagem/banner</label>
                 <input type="text" value={form.image} onChange={(e) => setForm({ ...form, image: e.target.value })}
-                  placeholder="/banners/categorias/cervejas.png" className={cn('w-full rounded-xl py-2.5 px-4 text-sm bg-[var(--color-bg)] border border-white/5 text-[var(--color-text)] focus:outline-none focus:border-[var(--color-primary)]/40')} />
+                  placeholder="/banners/categorias/cervejas.webp" className={cn('w-full rounded-xl py-2.5 px-4 text-sm bg-[var(--color-bg)] border border-white/5 text-[var(--color-text)] focus:outline-none focus:border-[var(--color-primary)]/40')} />
               </div>
             </div>
             <div className="flex items-center justify-end gap-3 border-t border-white/5 px-6 py-4">

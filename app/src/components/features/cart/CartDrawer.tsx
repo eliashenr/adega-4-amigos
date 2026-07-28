@@ -23,6 +23,10 @@ function buildWhatsAppMessage(
       `- ${item.quantity}x ${item.name} (${formatBRL(item.price * item.quantity)})`
   );
 
+  const trackingUrl = orderId
+    ? `${typeof window !== 'undefined' ? window.location.origin : ''}/pedido/${orderId}`
+    : null;
+
   const msg = [
     `*Pedido${orderId ? ` #${orderId}` : ''} - ${STORE.name}*`,
     '',
@@ -30,6 +34,7 @@ function buildWhatsAppMessage(
     '',
     `*Subtotal:* ${formatBRL(total)}`,
     `*Entrega:* A combinar`,
+    ...(trackingUrl ? ['', `Acompanhe seu pedido: ${trackingUrl}`] : []),
     '',
     'Ola! Gostaria de fazer este pedido.',
   ].join('\n');
