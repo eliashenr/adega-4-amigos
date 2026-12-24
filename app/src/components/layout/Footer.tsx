@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import { STORE } from '@/constants';
+import { formatHours } from '@/lib/store-hours';
 import { cn } from '@/lib/utils';
 
 export function Footer() {
@@ -59,18 +60,12 @@ export function Footer() {
               Horários
             </h3>
             <ul className="space-y-1.5 text-sm text-[var(--color-text-muted)]">
-              <li className="flex justify-between">
-                <span>Seg - Sex</span>
-                <span>{STORE.hours.weekdays.open} - {STORE.hours.weekdays.close}</span>
-              </li>
-              <li className="flex justify-between">
-                <span>Sábado</span>
-                <span>{STORE.hours.saturday.open} - {STORE.hours.saturday.close}</span>
-              </li>
-              <li className="flex justify-between">
-                <span>Domingo</span>
-                <span>{STORE.hours.sunday.open} - {STORE.hours.sunday.close}</span>
-              </li>
+              {STORE.hours.map((h) => (
+                <li key={h.label} className="flex justify-between">
+                  <span>{h.label}</span>
+                  <span>{formatHours(h)}</span>
+                </li>
+              ))}
             </ul>
           </div>
         </div>

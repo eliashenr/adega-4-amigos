@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
+import { STORE } from "@/constants";
+import { openingHoursSpecification } from "@/lib/store-hours";
 import "./globals.css";
 
 const inter = Inter({
@@ -85,29 +87,21 @@ export default function RootLayout({
               description:
                 "Delivery de bebidas geladas em Sorocaba - cervejas, destilados, refrigerantes e petiscos.",
               url: SITE_URL,
-              telephone: "+5515991877155",
+              telephone: `+${STORE.whatsapp}`,
               address: {
                 "@type": "PostalAddress",
-                streetAddress: "Rua Rene Regaconi, 206",
-                addressLocality: "Sorocaba",
-                addressRegion: "SP",
-                postalCode: "18087-632",
+                streetAddress: STORE.street,
+                addressLocality: STORE.city,
+                addressRegion: STORE.state,
+                postalCode: STORE.cep,
                 addressCountry: "BR",
               },
               geo: {
                 "@type": "GeoCoordinates",
-                latitude: -23.4735,
-                longitude: -47.4205,
+                latitude: STORE.coords.lat,
+                longitude: STORE.coords.lng,
               },
-              openingHoursSpecification: {
-                "@type": "OpeningHoursSpecification",
-                dayOfWeek: [
-                  "Monday", "Tuesday", "Wednesday", "Thursday",
-                  "Friday", "Saturday", "Sunday",
-                ],
-                opens: "10:00",
-                closes: "22:00",
-              },
+              openingHoursSpecification: openingHoursSpecification(),
               priceRange: "$$",
               servesCuisine: "Bebidas",
               hasDeliveryMethod: {

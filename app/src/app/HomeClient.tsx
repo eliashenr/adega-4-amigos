@@ -5,21 +5,9 @@ import { Clock, MapPin, Truck, ChevronRight } from 'lucide-react';
 import Link from 'next/link';
 import { cn } from '@/lib/utils';
 import { STORE } from '@/constants';
+import { isStoreOpen } from '@/lib/store-hours';
 import { CategoryCard } from '@/components/features/products/CategoryCard';
 import { PromoCard } from '@/components/features/products/PromoCard';
-
-function isStoreOpen(): boolean {
-  const now = new Date();
-  const day = now.getDay();
-  const time = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
-
-  let hours: { open: string; close: string };
-  if (day === 0) hours = STORE.hours.sunday;
-  else if (day === 6) hours = STORE.hours.saturday;
-  else hours = STORE.hours.weekdays;
-
-  return time >= hours.open && time <= hours.close;
-}
 
 interface HomeClientProps {
   categories: {
@@ -109,7 +97,7 @@ export function HomeClient({ categories, promos }: HomeClientProps) {
 
             <span className="inline-flex items-center gap-1.5 rounded-full bg-white/5 px-3 py-1.5 text-xs text-[var(--color-text-muted)]">
               <Clock size={12} />
-              30-50 min
+              30-55 min
             </span>
 
             <span className="inline-flex items-center gap-1.5 rounded-full bg-white/5 px-3 py-1.5 text-xs text-[var(--color-text-muted)]">

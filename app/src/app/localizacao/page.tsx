@@ -2,6 +2,7 @@
 
 import { MapPin, Clock, Phone, Navigation } from 'lucide-react';
 import { STORE } from '@/constants';
+import { formatHours } from '@/lib/store-hours';
 import { cn } from '@/lib/utils';
 
 export default function LocalizacaoPage() {
@@ -76,18 +77,12 @@ export default function LocalizacaoPage() {
               <h2 className="text-sm font-semibold text-[var(--color-text)]">Horarios</h2>
             </div>
             <ul className="space-y-2 text-sm">
-              <li className="flex justify-between">
-                <span className="text-[var(--color-text-muted)]">Seg - Sex</span>
-                <span className="text-[var(--color-text)] font-medium">{STORE.hours.weekdays.open} - {STORE.hours.weekdays.close}</span>
-              </li>
-              <li className="flex justify-between">
-                <span className="text-[var(--color-text-muted)]">Sabado</span>
-                <span className="text-[var(--color-text)] font-medium">{STORE.hours.saturday.open} - {STORE.hours.saturday.close}</span>
-              </li>
-              <li className="flex justify-between">
-                <span className="text-[var(--color-text-muted)]">Domingo</span>
-                <span className="text-[var(--color-text)] font-medium">{STORE.hours.sunday.open} - {STORE.hours.sunday.close}</span>
-              </li>
+              {STORE.hours.map((h) => (
+                <li key={h.label} className="flex justify-between">
+                  <span className="text-[var(--color-text-muted)]">{h.label}</span>
+                  <span className="text-[var(--color-text)] font-medium">{formatHours(h)}</span>
+                </li>
+              ))}
             </ul>
           </div>
 
@@ -112,12 +107,12 @@ export default function LocalizacaoPage() {
           <div className="rounded-2xl border border-white/5 bg-[var(--color-surface)] p-5">
             <h2 className="text-sm font-semibold text-[var(--color-text)] mb-3">Taxas de Entrega</h2>
             <ul className="space-y-1.5 text-sm">
-              {STORE.deliveryFees.map((fee, i) => (
-                <li key={i} className="flex justify-between">
+              {STORE.deliveryFees.map((fee) => (
+                <li key={fee.area} className="flex justify-between gap-3">
                   <span className="text-[var(--color-text-muted)]">
-                    Ate {fee.maxKm}km
+                    {fee.area}
                   </span>
-                  <span className="text-[var(--color-text)] font-medium">
+                  <span className="whitespace-nowrap text-[var(--color-text)] font-medium">
                     {new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(fee.fee)}
                   </span>
                 </li>
